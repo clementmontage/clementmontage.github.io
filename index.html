@@ -59,7 +59,6 @@ videos.forEach(v=>{
   c.className = "card";
   c.innerHTML =
     (v.thumb ? `<img src="${v.thumb}" alt="">` : "") +
-    `<span class="badge ${v.type}">${v.type.toUpperCase()}</span>` +
     `<a class="open" href="${url(v)}" target="_blank" onclick="event.stopPropagation()">↗</a>` +
     `<div class="play"></div>` +
     (v.thumb ? "" : `<div class="nothumb">Miniature non disponible</div>`) +
