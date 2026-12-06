@@ -114,7 +114,7 @@ document.getElementById("contactForm").addEventListener("submit", e=>{
   const f = e.target, msg = document.getElementById("contactMsg"), btn = f.querySelector("button");
   const data = new FormData(f);
   btn.disabled = true;
-  msg.textContent = "Merci, votre message est envoyé. Vous pouvez fermer cette page.";
+  msg.textContent = "Merci, votre message est envoyé.";
   f.reset();
   fetch(f.action,{method:"POST",headers:{"Accept":"application/json"},body:data,keepalive:true})
     .then(r=>{ if(!r.ok) msg.textContent = "Une erreur est survenue, merci de me contacter à clement.montage@icloud.com."; })
