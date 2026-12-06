@@ -1,26 +1,88 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Clément – Montage vidéo</title>
-  <style>
-    body{background:#111;margin:0;padding:2rem}
-    .grid{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:center}
-    .reel{width:326px;max-width:100%}
-    .reel .instagram-media{min-width:0 !important;max-width:326px !important;width:100% !important;margin:0 !important}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clément Montage – réalisation</title>
+<style>
+  :root{--bg:#0b1517;--card:#121e21;--cyan:#3de8d4;--insta:#e0245e;--yt:#e62117}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:#efeae0;font-family:"Helvetica Neue",Arial,sans-serif;padding:2rem 1.8rem 4rem}
+  h1{font-size:clamp(2rem,6vw,4.5rem);font-weight:900;margin:0;letter-spacing:-1px;line-height:1;display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap}
+  .live{font-size:.85rem;font-weight:800;letter-spacing:2px;color:var(--cyan);display:flex;align-items:center;gap:.4rem}
+  .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan)}
+  .sep{display:flex;align-items:center;gap:1rem;margin:3rem 0 1.5rem;color:#8a9a9c;font-size:.8rem;letter-spacing:2px;text-transform:uppercase}
+  .sep::before{content:"";flex:1;height:1px;background:#1f2e31}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1rem}
+  .card{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;cursor:pointer;background:linear-gradient(160deg,#8a2be2 0%,#e0242a 60%,#e8742c 100%);border:1px solid #1f2e31;transition:transform .2s}
+  .card:hover{transform:translateY(-4px)}
+  .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75),transparent 40%)}
+  .badge{position:absolute;top:12px;left:12px;z-index:2;padding:4px 10px;border-radius:20px;font-size:.7rem;font-weight:800;letter-spacing:1px;color:#fff;background:var(--insta)}
+  .badge.shorts{background:var(--yt)}
+  .open{position:absolute;top:10px;right:10px;z-index:2;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none}
+  .play{position:absolute;z-index:2;top:50%;left:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:var(--cyan);display:flex;align-items:center;justify-content:center}
+  .card.insta-ph .play{background:var(--insta)}
+  .play::before{content:"";border-left:20px solid #111;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+  .nothumb{position:absolute;z-index:2;left:0;right:0;top:calc(50% + 45px);text-align:center;font-size:.7rem;letter-spacing:1px;color:rgba(255,255,255,.7);text-transform:uppercase;padding:0 1rem}
+  .meta{position:absolute;z-index:2;left:16px;bottom:14px}
+  .meta b{display:block;font-size:1.1rem}
+  .meta span{font-size:.8rem;color:#c5cccc}
+  #modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:99;overflow:auto;padding:1rem}
+  #modal.on{display:flex}
+  #box{width:326px;max-width:100%}
+  #box iframe{width:100%;aspect-ratio:9/16;border:0;border-radius:10px}
+  #box .instagram-media{min-width:0!important;max-width:326px!important;width:100%!important;margin:0!important}
+</style>
 </head>
 <body>
-  <div class="grid">
 
-    <div class="reel">
-      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Dgm2VqNhpof/" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15);margin:1px;max-width:540px;min-width:326px;padding:0;width:calc(100% - 2px);">
-        <a href="https://www.instagram.com/reel/Dgm2VqNhpof/" target="_blank">Voir cette publication sur Instagram</a>
-      </blockquote>
-    </div>
+<h1>Clément Montage - réalisation <span class="live">LIVE</span></h1>
+<div class="sep">Mes derniers montages</div>
+<div class="grid" id="grid"></div>
 
-  </div>
-  <script async src="//www.instagram.com/embed.js"></script>
+<div id="modal"><div id="box"></div></div>
+
+<script>
+// type: "instagram" ou "shorts" | id: code du Reel ou de la vidéo | thumb: image optionnelle
+const videos = [
+  {type:"instagram", id:"Dgm2VqNhpof", date:"04/12/2026", handle:"@Zul'Zorander"},
+  // {type:"shorts", id:"ID_YOUTUBE", date:"03/12/2026", handle:"@Chaine", thumb:"miniature.jpg"},
+];
+
+const grid = document.getElementById("grid");
+const modal = document.getElementById("modal");
+const box = document.getElementById("box");
+
+function url(v){
+  return v.type==="instagram" ? `https://www.instagram.com/reel/${v.id}/` : `https://www.youtube.com/shorts/${v.id}`;
+}
+
+videos.forEach(v=>{
+  const c = document.createElement("div");
+  c.className = "card" + (v.thumb ? "" : " insta-ph");
+  c.innerHTML =
+    (v.thumb ? `<img src="${v.thumb}" alt="">` : "") +
+    `<span class="badge ${v.type}">${v.type.toUpperCase()}</span>` +
+    `<a class="open" href="${url(v)}" target="_blank" onclick="event.stopPropagation()">↗</a>` +
+    `<div class="play"></div>` +
+    (v.thumb ? "" : `<div class="nothumb">Miniature non disponible</div>`) +
+    `<div class="meta"><b>${v.date}</b><span>${v.handle}</span></div>`;
+  c.onclick = ()=>openVideo(v);
+  grid.appendChild(c);
+});
+
+function openVideo(v){
+  if(v.type==="instagram"){
+    box.innerHTML = `<blockquote class="instagram-media" data-instgrm-permalink="${url(v)}" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:3px;margin:0;padding:0;width:100%"></blockquote>`;
+    if(window.instgrm) instgrm.Embeds.process();
+  } else {
+    box.innerHTML = `<iframe src="https://www.youtube.com/embed/${v.id}?autoplay=1" allow="autoplay;encrypted-media" allowfullscreen></iframe>`;
+  }
+  modal.classList.add("on");
+}
+modal.onclick = e=>{ if(e.target===modal){ modal.classList.remove("on"); box.innerHTML=""; } };
+</script>
+<script async src="//www.instagram.com/embed.js"></script>
 </body>
 </html>
