@@ -6,9 +6,10 @@
   <title>Clément – Montage vidéo</title>
   <style>
     body{font-family:sans-serif;background:#111;color:#eee;margin:0}
-    header,section{max-width:1000px;margin:auto;padding:2rem}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
-    iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px}
+    header,section{max-width:1100px;margin:auto;padding:2rem}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:1.5rem;align-items:start}
+    .card{background:#1b1b1b;border-radius:10px;padding:1rem}
+    .card h3{margin:.8rem 0 .2rem}
     a{color:#6cf}
   </style>
 </head>
@@ -17,19 +18,30 @@
     <h1>Clément – Monteur vidéo</h1>
     <p>Portfolio de mes montages.</p>
   </header>
+
   <section>
     <h2>Réalisations</h2>
     <div class="grid">
-      <div>
-        <iframe src="https://www.youtube.com/embed/ID_VIDEO" allowfullscreen></iframe>
-        <h3>Titre du projet</h3>
-        <p>Rôle : montage, étalonnage.</p>
+
+      <!-- Montage 1 -->
+      <div class="card">
+        <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/Dgm2VqNhpof/" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15);margin:1px;max-width:540px;min-width:326px;padding:0;width:calc(100% - 2px);">
+          <div style="padding:16px;">
+            <a href="https://www.instagram.com/reel/Dgm2VqNhpof/" style="color:#3897f0;font-family:Arial,sans-serif;font-size:14px;text-decoration:none;" target="_blank">Voir cette publication sur Instagram</a>
+          </div>
+        </blockquote>
+        <h3>Titre du montage</h3>
+        <p>Rôle : montage. Logiciel : à compléter.</p>
       </div>
+
     </div>
   </section>
+
   <section>
     <h2>Contact</h2>
     <p><a href="mailto:ton@mail.fr">ton@mail.fr</a></p>
   </section>
+
+  <script async src="//www.instagram.com/embed.js"></script>
 </body>
 </html>
