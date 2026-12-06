@@ -43,6 +43,8 @@
 const videos = [
 {% assign sorted = site.reels | sort: "date" | reverse %}
 {% for r in sorted %}
+{% assign d = r.date | date: "%Y-%m-%d" %}
+{% if d == "2025-12-05" %}{% continue %}{% endif %}
 {% assign reelid = r.content | split: "/reel/" | last | split: "/" | first | strip_html | replace: "<", "" | strip %}
 {% assign author = r.handle %}
 {% if author == nil or author == "" %}
