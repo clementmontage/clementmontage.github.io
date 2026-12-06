@@ -12,8 +12,7 @@
   h1::after{content:"";display:block;width:70px;height:3px;background:var(--accent);margin-top:1rem;border-radius:2px}
   .sep{display:flex;align-items:center;gap:1rem;margin:2.5rem 0 1.5rem;color:var(--muted);font:.75rem Arial,sans-serif;letter-spacing:3px;text-transform:uppercase}
   .sep::before{content:"";flex:1;height:1px;background:var(--line)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1.1rem;font-family:Arial,sans-serif}
-  .card{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;cursor:pointer;background:linear-gradient(160deg,#2b2f66 0%,#3b3a8a 55%,#a4577a 100%);border:1px solid var(--line);transition:transform .2s,border-color .2s}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1.1rem;margin-top:2.5rem;font-family:Arial,sans-serif}  .card{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;cursor:pointer;background:linear-gradient(160deg,#2b2f66 0%,#3b3a8a 55%,#a4577a 100%);border:1px solid var(--line);transition:transform .2s,border-color .2s}
   .card:hover{transform:translateY(-4px);border-color:var(--accent)}
   .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,9,20,.85),transparent 45%)}
@@ -37,7 +36,6 @@
 <body>
 
 <h1>Clément Montage - réalisation</h1>
-<div class="sep">Mes derniers montages</div>
 <div class="grid" id="grid"></div>
 
 <div id="modal"><div id="box"></div></div>
