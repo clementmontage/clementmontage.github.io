@@ -116,16 +116,22 @@ document.getElementById("contactForm").addEventListener("submit", async e=>{
   msg.textContent = "Envoi en cours…";
   try{
     const r = await fetch(f.action,{method:"POST",headers:{"Accept":"application/json"},body:new FormData(f)});
-    const d = await r.json();
+    const txt = await r.text();
+    let d = {};
+    try{ d = JSON.parse(txt); }catch(_){}
+    console.log(r.status, txt);
     if(r.ok && (d.success===true || d.success==="true")){
       f.reset();
       msg.textContent = "Merci, votre message a bien été envoyé.";
-    } else { throw new Error(); }
+    } else {
+      msg.textContent = d.message || ("Erreur " + r.status);
+    }
   }catch(err){
-    msg.textContent = "Une erreur est survenue, merci de réessayer plus tard.";
+    console.log(err);
+    msg.textContent = "Connexion impossible (bloqueur ou réseau).";
   }
   btn.disabled = false;
-}); 
+});
  
 </script>
 <script async src="//www.instagram.com/embed.js"></script>
