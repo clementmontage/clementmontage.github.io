@@ -19,9 +19,9 @@
   .badge{position:absolute;top:12px;left:12px;z-index:2;padding:4px 10px;border-radius:6px;font-size:.65rem;font-weight:700;letter-spacing:1.5px;color:#fff;background:rgba(124,140,255,.9)}
   .badge.shorts{background:rgba(245,184,75,.95);color:#1a1405}
   .open{position:absolute;top:10px;right:10px;z-index:2;width:30px;height:30px;border-radius:8px;background:rgba(14,16,32,.65);display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none}
-  .play{position:absolute;z-index:2;top:50%;left:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:rgba(245,184,75,.95);display:flex;align-items:center;justify-content:center;transition:transform .2s}
-  .card:hover .play{transform:scale(1.1)}
-  .play::before{content:"";border-left:18px solid #1a1405;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+  .play{position:absolute;z-index:2;right:12px;bottom:14px;width:46px;height:32px;border-radius:11px / 14px;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);box-shadow:0 2px 10px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;transition:background .2s,transform .2s}
+  .card:hover .play{background:rgba(255,255,255,.3);transform:scale(1.08)}
+  .play::before{content:"";border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
   .nothumb{position:absolute;z-index:2;left:0;right:0;top:calc(50% + 44px);text-align:center;font-size:.65rem;letter-spacing:1px;color:rgba(255,255,255,.65);text-transform:uppercase;padding:0 1rem}
   .meta{position:absolute;z-index:2;left:16px;bottom:14px}
   .meta b{display:block;font-size:1rem}
