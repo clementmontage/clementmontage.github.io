@@ -1,37 +1,35 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Portfolio – Animation 3D & Motion Capture</title>
+  <title>Clément – Montage vidéo</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 3rem auto; padding: 0 1rem; line-height: 1.6; background: #111; color: #eee; }
-    h1 { margin-bottom: 0; }
-    .sub { color: #aaa; margin-top: 0.25rem; }
-    a { color: #6cb6ff; }
-    section { margin-top: 2rem; }
+    body{font-family:sans-serif;background:#111;color:#eee;margin:0}
+    header,section{max-width:1000px;margin:auto;padding:2rem}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+    iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px}
+    a{color:#6cf}
   </style>
 </head>
 <body>
-  <h1>Portfolio</h1>
-  <p class="sub">Animation 3D · Motion capture · Outils pipeline</p>
-
+  <header>
+    <h1>Clément – Monteur vidéo</h1>
+    <p>Portfolio de mes montages.</p>
+  </header>
   <section>
-    <h2>À propos</h2>
-    <p>Une dizaine d'années d'expérience en motion capture et animation de personnages, avec du développement d'outils Python pour Maya et MotionBuilder, et du travail sur Unreal Engine.</p>
+    <h2>Réalisations</h2>
+    <div class="grid">
+      <div>
+        <iframe src="https://www.youtube.com/embed/ID_VIDEO" allowfullscreen></iframe>
+        <h3>Titre du projet</h3>
+        <p>Rôle : montage, étalonnage.</p>
+      </div>
+    </div>
   </section>
-
-  <section>
-    <h2>Projets</h2>
-    <ul>
-      <li>Projet 1 – à compléter</li>
-      <li>Projet 2 – à compléter</li>
-    </ul>
-  </section>
-
   <section>
     <h2>Contact</h2>
-    <p>À compléter</p>
+    <p><a href="mailto:ton@mail.fr">ton@mail.fr</a></p>
   </section>
 </body>
 </html>
