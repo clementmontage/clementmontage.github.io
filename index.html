@@ -43,8 +43,15 @@
 const videos = [
 {% assign sorted = site.reels | sort: "date" | reverse %}
 {% for r in sorted %}
-{% assign reelid = r.content | split: "/reel/" | last | split: "/" | first %}
-{% assign author = r.content | split: " (@" | first | split: "par " | last %}
+{% assign reelid = r.content | split: "/reel/" | last | split: "/" | first | strip_html | replace: "<", "" | strip %}
+{% assign author = r.handle %}
+{% if author == nil or author == "" %}
+{% if r.content contains "(@" %}
+{% assign author = r.content | split: "(@" | last | split: ")" | first | strip_html | replace: "<", "" | strip %}
+{% else %}
+{% assign author = "" %}
+{% endif %}
+{% endif %}
 {type:"instagram", id:{{ reelid | jsonify }}, date:"{{ r.date | date: '%d/%m/%Y' }}", handle:{{ author | jsonify }}, thumb:{{ r.thumb | jsonify }}},
 {% endfor %}
 ];
@@ -65,7 +72,7 @@ videos.forEach(v=>{
     `<a class="open" href="${url(v)}" target="_blank" onclick="event.stopPropagation()">↗</a>` +
     `<div class="play"></div>` +
     (v.thumb ? "" : `<div class="nothumb">Miniature non disponible</div>`) +
-    `<div class="meta"><b>${v.date}</b><span>${v.handle}</span></div>`;
+    `<div class="meta"><b>${v.date}</b><span>${v.handle ? "@" + v.handle : ""}</span></div>`;
   c.onclick = ()=>openVideo(v);
   grid.appendChild(c);
 });
